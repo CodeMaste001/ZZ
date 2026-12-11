@@ -28,7 +28,7 @@
     this.h = 0;
     this.dpr = 1;
     this.rain = 0;
-    this.heartStream = 0;
+    this.heartStreamTime = 0;
 
     var self = this;
     this._resize = function () { self.resize(); };
@@ -111,7 +111,7 @@
   };
 
   Effects.prototype.heartStream = function (seconds) {
-    this.heartStream = Math.max(this.heartStream, seconds || 5);
+    this.heartStreamTime = Math.max(this.heartStreamTime, seconds || 5);
     this.start();
   };
 
@@ -136,7 +136,7 @@
   Effects.prototype.clear = function () {
     this.particles.length = 0;
     this.rain = 0;
-    this.heartStream = 0;
+    this.heartStreamTime = 0;
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
   };
 
@@ -182,15 +182,15 @@
       }
     }
 
-    if (this.heartStream > 0) {
-      this.heartStream -= dt;
+    if (this.heartStreamTime > 0) {
+      this.heartStreamTime -= dt;
       if (Math.random() < dt * 5) this.floatHearts(1);
     }
 
     this.step(dt);
     this.draw();
 
-    if (this.particles.length || this.rain > 0 || this.heartStream > 0) {
+    if (this.particles.length || this.rain > 0 || this.heartStreamTime > 0) {
       this.rafId = global.requestAnimationFrame(this._frame);
     } else {
       this.rafId = 0;
