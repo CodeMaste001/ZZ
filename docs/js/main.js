@@ -14,7 +14,7 @@
     // URL del backend (Cloudflare Worker) que guarda la respuesta y avisa por
     // Discord. Ejemplo: 'https://parami-answers.TU-SUBDOMINIO.workers.dev'
     // Si lo dejas vacío, la experiencia funciona igual: solo no se envía aviso.
-    answerEndpoint: '',
+    answerEndpoint: 'https://parami-answers.hombrecarovhombre.workers.dev',
 
     progressPerShake: 0.085,  // avance por sacudida (≈9-11 sacudidas para el 100%)
     progressPerTap: 0.1       // avance por toque (alternativa táctil)
