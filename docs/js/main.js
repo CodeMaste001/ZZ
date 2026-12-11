@@ -424,6 +424,10 @@
       b.classList.add('is-locked');
     });
 
+    /* Si el "No" ya anda suelto por la pantalla, lo quitamos de en medio */
+    var escapedNo = $('#btn-no');
+    if (escapedNo) escapedNo.style.display = 'none';
+
     vibrate(kind === 'si' ? [34, 60, 34, 60, 180] : [24, 70, 24]);
 
     /* 7. Fecha y hora del evento (hora del dispositivo, en ISO).
@@ -458,6 +462,62 @@
 
   $('#btn-yes').addEventListener('click', function () { answer('si'); });
   $('#btn-no').addEventListener('click', function () { answer('no'); });
+
+  /* ------------------------------------------------------------------ */
+  /* El "No" se escapa: cuando intentan atraparlo, salta por la pantalla */
+  /* ------------------------------------------------------------------ */
+  var btnNo = $('#btn-no');
+  var noEscaped = false;
+  var noDodges = 0;
+
+  function dodgeNo(ev) {
+    if (!btnNo || answered || btnNo.disabled) return;
+    if (ev && ev.cancelable) ev.preventDefault();
+
+    /* Primera huida: lo sacamos del flujo y lo hacemos flotar libre */
+    if (!noEscaped) {
+      var start = btnNo.getBoundingClientRect();
+      if (btnNo.parentNode !== document.body) document.body.appendChild(btnNo);
+      btnNo.style.position = 'fixed';
+      btnNo.style.left = start.left + 'px';
+      btnNo.style.top = start.top + 'px';
+      btnNo.style.width = start.width + 'px';
+      btnNo.style.height = start.height + 'px';
+      btnNo.classList.add('btn--dodging');
+      noEscaped = true;
+    }
+
+    var w = btnNo.offsetWidth || 120;
+    var h = btnNo.offsetHeight || 48;
+    var pad = 12;
+    var maxX = Math.max(pad, global.innerWidth - w - pad);
+    var maxY = Math.max(pad, global.innerHeight - h - pad);
+
+    var x = pad + Math.random() * (maxX - pad);
+    var y = pad + Math.random() * (maxY - pad);
+
+    /* Que no se quede encima del "Sí": si cae ahí, lo empujamos hacia abajo */
+    var yes = $('#btn-yes');
+    if (yes) {
+      var yr = yes.getBoundingClientRect();
+      var overlaps = x < yr.right + 20 && x + w > yr.left - 20 &&
+                     y < yr.bottom + 20 && y + h > yr.top - 20;
+      if (overlaps) y = Math.min(maxY, yr.bottom + 36 + Math.random() * 90);
+    }
+
+    noDodges++;
+    var scale = Math.max(0.6, 1 - noDodges * 0.04);
+    btnNo.style.left = x + 'px';
+    btnNo.style.top = y + 'px';
+    btnNo.style.transform = 'rotate(' + rand(-15, 15).toFixed(1) + 'deg) scale(' + scale.toFixed(2) + ')';
+
+    vibrate(noDodges === 1 ? 22 : 12);
+  }
+
+  ['mouseenter', 'pointerdown'].forEach(function (type) {
+    btnNo.addEventListener(type, dodgeNo);
+  });
+  btnNo.addEventListener('touchstart', dodgeNo, { passive: false });
 
   /* ------------------------------------------------------------------ */
   /* 7. Música ambiental                                                */

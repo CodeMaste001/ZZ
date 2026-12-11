@@ -584,6 +584,16 @@ textarea {
   pointer-events: none;
 }
 
+/* El "No" juguetón: se escapa por toda la pantalla al intentar pulsarlo */
+.btn--dodging {
+  position: fixed;
+  z-index: 45;
+  margin: 0;
+  transition: left 0.24s var(--ease), top 0.24s var(--ease),
+    transform 0.24s var(--ease), opacity 0.3s var(--ease);
+  will-change: left, top;
+}
+
 /* Confirmación visual después de responder */
 .answer-note {
   max-width: 34ch;
