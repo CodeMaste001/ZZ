@@ -1,0 +1,21 @@
+# Secretos del backend (jamás deben subirse)
+.dev.vars
+backend/.dev.vars
+*.env
+
+# Node / Wrangler
+node_modules/
+backend/node_modules/
+.wrangler/
+backend/.wrangler/
+
+# Carpetas locales de trabajo
+_tmp/
+
+# Artefactos de herramientas del IDE
+.trae-html-share-packages/
+.screenshots/
+
+# Sistema
+.DS_Store
+Thumbs.db

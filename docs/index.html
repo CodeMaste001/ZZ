@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Para Daniela</title>
+  <meta name="description" content="Una carta hecha despacio, con muchísimo amor, para Daniela." />
+  <meta name="theme-color" content="#0b0410" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:title" content="Para Daniela" />
+  <meta property="og:description" content="Tengo algo preparado para ti. Agita tu teléfono y descúbrelo." />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23ff3d78' d='M16 28C8 22 3 17.5 3 12.2 3 8.3 6 5.5 9.6 5.5c2.6 0 4.9 1.5 6.4 3.9 1.5-2.4 3.8-3.9 6.4-3.9C26 5.5 29 8.3 29 12.2 29 17.5 24 22 16 28z'/></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app" data-scene="intro">
+
+    <!-- Lienzo del motor de color (columna vertebral de toda la experiencia) -->
+    <canvas id="layers" aria-hidden="true"></canvas>
+
+    <!-- Capa de efectos: confeti, corazones y destellos -->
+    <canvas id="fx" aria-hidden="true"></canvas>
+
+    <!-- Barra superior discreta -->
+    <div class="topbar">
+      <span class="monogram" aria-hidden="true">D</span>
+      <button id="audio-toggle" class="audiotoggle" type="button" aria-pressed="false" aria-label="Activar la música">
+        <span class="audiotoggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="audiotoggle__label" id="audio-label">Música</span>
+      </button>
+    </div>
+
+    <!-- ==================================================================== -->
+    <!-- 1. APERTURA                                                          -->
+    <!-- ==================================================================== -->
+    <section class="scene scene--intro is-active" id="screen-intro">
+      <div class="veil" aria-hidden="true"></div>
+      <div class="stage stage--intro">
+        <p class="overline rv" style="--i:60">Para Daniela</p>
+        <h1 class="display display--xl">
+          <span class="line"><span class="line__i" style="--i:260">Holaaaa,</span></span>
+          <span class="line"><span class="line__i display__accent" style="--i:420">amooor</span></span>
+        </h1>
+        <p class="lede rv" style="--i:720">Tengo algo aquí que llevo varios días preparando para ti.</p>
+
+        <div class="prompt rv" style="--i:900">
+          <span class="prompt__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/>
+              <line x1="10.5" y1="5.4" x2="13.5" y2="5.4"/>
+            </svg>
+          </span>
+          <p class="prompt__title">Agita tu teléfono</p>
+          <p class="prompt__text">Vamos, amor, agítalo y descubre lo que tengo preparado. <span class="heartsym">❤</span></p>
+        </div>
+
+        <div class="actions rv" style="--i:1080">
+          <button class="btn" id="btn-start" type="button">
+            <span>Comenzar</span>
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- 2. LA MEZCLA (mecánica principal)                                    -->
+    <!-- ==================================================================== -->
+    <section class="scene scene--mix" id="screen-mix">
+      <div class="hud">
+        <header class="hud__top">
+          <div class="hud__meta">
+            <span class="overline">Mezcla de colores</span>
+            <span class="hud__pct"><span id="progress-pct">0</span><i>%</i></span>
+          </div>
+          <div class="hud__bar"><span class="hud__bar-fill" id="progress-fill"></span></div>
+        </header>
+
+        <footer class="hud__bottom">
+          <p class="hud__action" id="mix-action">Agítalo con ganas</p>
+          <p class="hud__hint" id="mix-hint">Muévelo de un lado a otro, con ganas.</p>
+          <div class="hud__foot">
+            <span class="hud__count" id="mix-count">0 movimientos</span>
+            <button class="linkbtn" id="btn-tap-mix" type="button" hidden>Prefiero tocar la pantalla</button>
+          </div>
+        </footer>
+      </div>
+      <div class="flash" id="flash" aria-hidden="true"></div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- 3. TRANSICIÓN                                                        -->
+    <!-- ==================================================================== -->
+    <section class="scene scene--reveal" id="screen-reveal">
+      <div class="glowfield" aria-hidden="true"></div>
+      <div class="sky" id="reveal-sky" aria-hidden="true"></div>
+      <div class="stage stage--center">
+        <p class="overline rv" style="--i:120">Lo lograste</p>
+        <h2 class="display display--xl">
+          <span class="line"><span class="line__i" style="--i:320">Ahora sí, amor…</span></span>
+          <span class="line"><span class="line__i" style="--i:460">hay algo que</span></span>
+          <span class="line"><span class="line__i" style="--i:600">quiero contarte.</span></span>
+        </h2>
+        <p class="lede lede--center rv" style="--i:820">Respira hondo, ponte cómoda y lee con calma lo que viene.</p>
+        <div class="actions rv" style="--i:1000">
+          <button class="btn" id="btn-discover" type="button">
+            <span>Descubrir mi sorpresa</span>
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- 4. LA CARTA                                                          -->
+    <!-- ==================================================================== -->
+    <section class="scene scene--letter" id="screen-letter">
+      <div class="sky" id="letter-sky" aria-hidden="true"></div>
+      <div class="stage stage--letter">
+        <header class="letter__head">
+          <p class="overline rv" style="--i:60">Carta para ti</p>
+          <h2 class="display display--md rv" style="--i:180">Daniela</h2>
+          <span class="rule rv" style="--i:300" aria-hidden="true"></span>
+        </header>
+
+        <article class="letter" id="letter">
+          <p data-rv>Mi niña hermosa…</p>
+          <p data-rv>Si estás leyendo esto, es porque quería regalarte algo diferente, algo que no fuera solamente un mensaje más entre tantos que nos hemos dedicado.</p>
+          <p data-rv>Quiero que sepas que eres una mujer <em class="hl">increíblemente especial</em> para mí. No tienes idea de lo bonito que es tenerte en mi vida, de lo mucho que disfruto cada conversación contigo y de todas las veces que consigues hacerme feliz sin siquiera darte cuenta.</p>
+          <p data-rv>Quiero que seas tú. La única mujer que yo quiera en mi vida.</p>
+          <p data-rv>Quiero estar cuando estés feliz, acompañarte cuando tengas un día difícil, celebrar tus logros y recordarte siempre lo maravillosa que eres.</p>
+          <p data-rv>No quiero que seas solamente alguien que llegó a mi vida para quedarse un ratito. Quiero que seas esa persona con la que pueda crear recuerdos, cumplir sueños y mirar hacia el futuro con una sonrisa.</p>
+          <p data-rv>Quiero conocer cada parte de ti, tus sueños, tus miedos, tus pequeñas manías y todas esas cosas que te hacen ser tú. Quiero que podamos crecer juntos, aprender el uno del otro y construir una relación en la que nunca nos falten el amor, la confianza y el respeto.</p>
+          <p data-rv>Y si algo tengo claro es que no quiero quedarme con las ganas de intentar algo bonito contigo, porque si de mí depende, <em class="hl">quiero que seas tú</em>.</p>
+        </article>
+
+        <p class="letter__sign" id="letter-sign" hidden>Con todo mi cariño, para ti.</p>
+
+        <div class="letter__next" id="letter-next" hidden>
+          <span class="rule" aria-hidden="true"></span>
+          <p class="display display--sm">Y ahora quiero hacerte una pregunta…</p>
+          <button class="btn" id="btn-to-question" type="button">
+            <span>Quiero responderte</span>
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- 5. LA GRAN PREGUNTA                                                  -->
+    <!-- ==================================================================== -->
+    <section class="scene scene--question" id="screen-question">
+      <div class="qfield" aria-hidden="true">
+        <span class="qfield__ring"></span>
+        <span class="qfield__ring qfield__ring--b"></span>
+      </div>
+      <div class="sky" id="question-sky" aria-hidden="true"></div>
+
+      <div class="stage stage--center">
+        <p class="q-name" id="q-name">Daniela…</p>
+        <p class="q-lead" id="q-lead">Hay algo que llevo tiempo queriendo preguntarte.</p>
+
+        <div class="q-final" id="q-final">
+          <h2 class="display display--huge">
+            <span class="line"><span class="line__i">¿Quieres ser</span></span>
+            <span class="line"><span class="line__i">mi novia?</span></span>
+          </h2>
+          <p class="lede lede--center">Quiero que esta sea nuestra historia y que podamos escribir cada capítulo juntos.</p>
+
+          <div class="btns btns--pair" id="question-buttons">
+            <button class="btn btn--rose" id="btn-yes" type="button">
+              <span>Sí</span>
+            </button>
+            <button class="btn btn--ghost" id="btn-no" type="button">
+              <span>No</span>
+            </button>
+          </div>
+
+          <p class="answer-note" id="answer-note" role="status" aria-live="polite" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- 6. SÍ, QUIERO                                                        -->
+    <!-- ==================================================================== -->
+    <section class="scene scene--yes" id="screen-yes">
+      <div class="yeslights" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="sky" id="yes-sky" aria-hidden="true"></div>
+
+      <div class="stage stage--center">
+        <div class="heartmark" aria-hidden="true">
+          <svg viewBox="0 0 32 29.6"><path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/></svg>
+        </div>
+
+        <h2 class="display display--xl rv" style="--i:120">Sí, somos nosotros</h2>
+        <p class="lede lede--center rv" style="--i:340">
+          Oficialmente comienza nuestra historia. Gracias por darme la oportunidad de compartir
+          tantas cosas contigo. Te quiero muchísimo, mi niña hermosa.
+        </p>
+
+        <div class="tags rv" style="--i:560" aria-hidden="true">
+          <span class="tag">Saltillo</span>
+          <span class="tag tag--sep">—</span>
+          <span class="tag">Michoacán</span>
+        </div>
+
+        <p class="signature rv" style="--i:740">Hecho con muchísimo amor, especialmente para ti, Daniela.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="js/color-layers.js" defer></script>
+  <script src="js/shake.js" defer></script>
+  <script src="js/effects.js" defer></script>
+  <script src="js/ambient.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

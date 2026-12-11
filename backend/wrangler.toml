@@ -1,0 +1,17 @@
+# Cloudflare Worker que recibe la respuesta y avisa a Discord.
+# Despliegue:
+#   cd backend
+#   npm install
+#   npx wrangler secret put DISCORD_WEBHOOK_URL   # pega el webhook cuando lo pida
+#   npm run deploy
+
+name = "parami-answers"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+workers_dev = true
+
+[vars]
+# Origen(es) permitidos por CORS. Pon la URL de tu página en GitHub Pages,
+# por ejemplo: "https://TU-USUARIO.github.io"
+# Puedes listar varios separados por coma. Usa "*" solo para pruebas.
+ALLOWED_ORIGIN = "*"
